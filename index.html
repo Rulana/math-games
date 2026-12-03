@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176d68">
+  <meta name="description" content="Две увлекательные математические игры — умножение и деление. Можно установить на телефон и играть без интернета.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Математические игры — играем и учимся</title>
+  <style>
+    :root{--ink:#243f3b;--green:#176d68;--pale:#e8f4eb;--muted:#607972;--cream:#f8f5eb;--line:#dce7dc;--orange:#f5be7f}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 5% 0%,#dcefe1,transparent 42%),radial-gradient(circle at 100% 80%,#fee7ca,transparent 38%),var(--cream);font-family:'Trebuchet MS',Verdana,Arial,sans-serif;color:var(--ink)}
+    button,a{font:inherit}a{text-decoration:none;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #efa64e;outline-offset:3px}
+    .container{max-width:990px;margin:0 auto;padding:24px 20px 36px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:32px}
+    .brand{display:flex;align-items:center;gap:14px}.brand img{width:67px;height:67px;border-radius:20px;box-shadow:0 8px 18px #204a4122}
+    .brand strong{font-family:Georgia,serif;font-size:26px;color:#1f5650;letter-spacing:-.7px}.brand small{display:block;color:#729086;font-size:12px;margin-top:3px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .install{border:1px solid #bfd8cd;border-radius:13px;background:white;padding:11px 15px;color:#1b625b;font-weight:900;cursor:pointer;box-shadow:0 4px 12px #17493e0f}
+    .install:hover{background:#e8f3eb}.hero{text-align:center;margin:14px auto 28px}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,53px);letter-spacing:-1.3px;line-height:1.13;margin:0 0 12px;color:#204e49}.hero p{font-size:16px;max-width:570px;line-height:1.5;color:var(--muted);margin:0 auto}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .tile{display:flex;flex-direction:column;min-height:385px;border:1px solid #dfe7dd;background:#fffefa;border-radius:27px;box-shadow:0 16px 40px #274f4112;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .tile:hover{transform:translateY(-4px);box-shadow:0 19px 48px #274f4120}.art{height:185px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:18px}.art.city{background:linear-gradient(125deg,#d9eee1,#f5ead6)}.art.delivery{background:linear-gradient(125deg,#dff0ef,#f9dfbe)}
+    .item{width:107px;height:142px;border-radius:18px;background:#fffdf6;border:3px solid #cfe0d1;box-shadow:0 9px 16px #2b4d391b;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:10px;transform:rotate(-9deg)}.item.alt{transform:rotate(8deg) translateY(8px)}.item span{font-size:27px}.item small{font-weight:900;color:#4b6a61;font-size:13px}
+    .carton{width:110px;height:134px;border-radius:17px;background:#fffdf6;border:3px solid #d8c29a;box-shadow:0 10px 19px #3b4a331a;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:9px;transform:rotate(-8deg)}.carton.alt{transform:rotate(8deg) translateY(7px)}.carton span{font-size:38px}.carton small{font-size:13px;font-weight:900;color:#856033}
+    .content{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}.subject{color:#36816f;background:#e8f5e9;font-size:12px;border-radius:100px;padding:6px 10px;font-weight:900;align-self:start}.subject.div{color:#9e6137;background:#fdf0dd}.tile h2{font-family:Georgia,serif;font-size:28px;margin:12px 0 8px}.tile p{line-height:1.48;color:var(--muted);margin:0 0 16px;flex:1}.play{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;background:var(--green);color:white;padding:13px 15px;font-weight:900}.play.orange{background:#ad7040}.foot{margin:27px 0 0;padding:16px 19px;border:1px solid #dfe9df;border-radius:17px;background:#ffffffa8;color:var(--muted);font-size:13px;line-height:1.5}.foot strong{color:var(--ink)}
+    dialog{border:0;border-radius:22px;width:min(95vw,500px);padding:24px;background:#fffef9;color:var(--ink);box-shadow:0 20px 70px #12362b4b}dialog::backdrop{background:#203d39a1}dialog h3{margin:0 0 12px;font-family:Georgia,serif;font-size:26px}dialog p{line-height:1.55;color:#4e6d65}dialog button{border:0;background:var(--green);color:white;border-radius:12px;padding:10px 15px;font-weight:800;cursor:pointer}
+    @media(max-width:670px){.cards{grid-template-columns:1fr}.tile{min-height:325px}.art{height:155px}.header{margin-bottom:20px}.brand img{width:50px;height:50px}.brand strong{font-size:20px}.container{padding:16px 12px 28px}.hero{margin:0 auto 21px}.hero h1{font-size:33px}.hero p{font-size:14px}.content{padding:18px}.tile h2{font-size:25px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header"><div class="brand"><img src="./icons/icon-192.png" width="67" height="67" alt="Логотип математических игр"><div><strong>Математические игры</strong><small>Играй · думай · открывай</small></div></div><button id="installBtn" class="install" type="button">Установить на телефон</button></header>
+    <div class="hero"><h1>Математика, в которую хочется играть</h1><p>Две игры, две математические идеи и настоящее соревнование с компьютером. Выбирай игру и отправляйся за победой!</p></div>
+    <section class="cards" aria-label="Выбор игры">
+      <a class="tile" href="./gorod-masterov.html" aria-label="Играть в Город мастеров — умножение">
+        <div class="art city"><div class="item"><span>🥖 🥖</span><span>🥖 🥖</span><small>4 булочки</small></div><div class="item alt"><span>🏺 🏺</span><span>🏺 🏺</span><small>4 вазы</small></div></div>
+        <div class="content"><span class="subject">УМНОЖЕНИЕ</span><h2>Город мастеров</h2><p>Создавай мастерские, собирай товары и выполняй заказы. Подбирай комбинации и опережай соперника.</p><span class="play">Играть в «Город мастеров» →</span></div>
+      </a>
+      <a class="tile" href="./sluzhba-dostavki.html" aria-label="Играть в Службу доставки — деление">
+        <div class="art delivery"><div class="carton"><span>📦</span><small>по 3 книги</small></div><div class="carton alt"><span>📚📚</span><small>6 : 3 = 2</small></div></div>
+        <div class="content"><span class="subject div">ДЕЛЕНИЕ</span><h2>Служба доставки</h2><p>Раскладывай товары по коробкам, выполняй заявки и развивай математическую смекалку.</p><span class="play orange">Играть в «Службу доставки» →</span></div>
+      </a>
+    </section>
+    <div class="foot" id="offlineStatus"><strong>Без интернета после первой загрузки.</strong> Прогресс хранится на этом устройстве. Имена детей и результаты никуда не отправляются.</div>
+  </main>
+  <dialog id="installHelp"><h3>Как установить приложение</h3><div id="installText"><p><strong>Android (Chrome или Samsung Internet):</strong> открой меню браузера ⋮ и выбери «Установить приложение» или «Добавить на главный экран».</p><p><strong>iPhone (Safari):</strong> нажми «Поделиться» и выбери «На экран “Домой”».</p><p>После установки открой приложение из значка на экране телефона.</p></div><button id="closeHelp" type="button">Понятно</button></dialog>
+  <script>
+    (function(){
+      let installPrompt;
+      const btn=document.getElementById('installBtn');
+      const help=document.getElementById('installHelp');
+      document.getElementById('closeHelp').addEventListener('click',()=>help.close());
+      window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;btn.textContent='Установить приложение';});
+      btn.addEventListener('click',async()=>{
+        if(installPrompt){const p=installPrompt;installPrompt=null;p.prompt();try{await p.userChoice;}catch(e){}return;}
+        help.showModal();
+      });
+      window.addEventListener('appinstalled',()=>{btn.textContent='Приложение установлено';btn.disabled=true;});
+      if(window.matchMedia('(display-mode:standalone)').matches || navigator.standalone){btn.textContent='Уже установлено';btn.disabled=true;}
+      if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});if(reg.active && !navigator.onLine){document.getElementById('offlineStatus').innerHTML='<strong>Офлайн-режим.</strong> Обе игры доступны без интернета.';}}catch(e){console.warn('Офлайн-функции станут доступны после публикации по HTTPS.');}});}
+    })();
+  </script>
+</body>
+</html>
